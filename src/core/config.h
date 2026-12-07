@@ -12,5 +12,10 @@ namespace fm {
 std::string settingsFile();
 // Another file for every setting, for tests and tools; before first use.
 void setSettingsFile(std::string path);
+// Whether os-release names the system Cutefish, the only one that installs
+// the program running application bundles.
+bool isCutefishSystem();
+// Another answer to isCutefishSystem(), for tests.
+void setCutefishSystem(bool cutefish);
 
 } // namespace fm

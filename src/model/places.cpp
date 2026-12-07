@@ -97,6 +97,8 @@ PlacesModel::PlacesModel(bool volumes, std::string settingsFile, base::dbus::Con
     for (const auto& [path, icon] : defaults) {
         if (path.empty() || !isDirectory(path))
             continue;
+        if (path == "/Applications" && !isCutefishSystem())
+            continue;
         Place place;
         place.name = standardFolderName(path);
         place.url = base::url::fromLocalFile(path);
